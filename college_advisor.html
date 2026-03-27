@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>全球选校助手 — 中国高中生留学规划工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1c1a17;
+  --ink-2: #4a4740;
+  --ink-3: #8a877f;
+  --ink-4: #b8b5ae;
+  --paper: #faf8f5;
+  --paper-2: #f2efe9;
+  --paper-3: #e8e4dc;
+  --accent: #2a5c8f;
+  --accent-light: #dbe9f7;
+  --accent-mid: #5b8fc0;
+  --gold: #b8860b;
+  --gold-light: #fdf3d4;
+  --green: #2d6a4f;
+  --green-light: #d8f0e6;
+  --red: #8b2c2c;
+  --red-light: #fde8e8;
+  --border: rgba(28,26,23,0.1);
+  --border-2: rgba(28,26,23,0.18);
+  --shadow: 0 1px 3px rgba(28,26,23,0.08), 0 4px 16px rgba(28,26,23,0.04);
+  --shadow-lg: 0 2px 8px rgba(28,26,23,0.1), 0 8px 32px rgba(28,26,23,0.08);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-display: 'Noto Serif SC', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: 0.18s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--ink);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: 0.02em;
+}
+.logo span { color: var(--accent-mid); }
+.header-badge {
+  font-size: 11px;
+  background: rgba(255,255,255,0.1);
+  color: var(--ink-4);
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(42,92,143,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent-mid);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: normal; color: var(--accent-mid); }
+.hero p {
+  font-size: 15px;
+  color: var(--ink-3);
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+.hero-steps {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.hero-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.hero-step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--accent-mid);
+  flex-shrink: 0;
+}
+.hero-step-arrow {
+  margin: 0 8px;
+  color: rgba(255,255,255,0.15);
+  font-size: 14px;
+}
+
+/* ── LAYOUT ── */
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* ── TABS ── */
+.tab-bar {
+  display: flex;
+  gap: 2px;
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  margin-bottom: 2rem;
+}
+.tab-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  border-radius: calc(var(--radius-lg) - 4px);
+  transition: var(--transition);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.tab-btn .tab-icon { font-size: 14px; }
+.tab-btn:hover:not(.active) { color: var(--ink-2); background: rgba(28,26,23,0.04); }
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(28,26,23,0.2);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ── CARDS ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.card-icon {
+  width: 32px; height: 32px;
+  background: var(--paper-2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.card-title { font-size: 15px; font-weight: 500; font-family: var(--font-display); }
+.card-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+/* ── FORM ELEMENTS ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field label {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(42,92,143,0.1);
+  background: #fff;
+}
+.form-field textarea { resize: vertical; min-height: 72px; }
+
+/* inline small inputs */
+.input-sm {
+  padding: 6px 10px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition);
+  width: 100%;
+}
+.input-sm:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(42,92,143,0.1); }
+
+/* ── TAGS ── */
+.tag-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 12px 0 6px;
+}
+.tag-section-label:first-child { margin-top: 4px; }
+.tag-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border-2);
+  color: var(--ink-2);
+  background: var(--paper-2);
+  font-family: var(--font-body);
+  transition: all var(--transition);
+  user-select: none;
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.tag.selected { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ── COURSE TABLE ── */
+.course-block { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px dashed var(--border); }
+.course-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.course-block-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.course-block-title::before {
+  content: '';
+  width: 3px; height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.course-row-grid { display: grid; grid-template-columns: 22px 2fr 1fr; gap: 6px; align-items: center; margin-bottom: 6px; }
+.row-num { font-size: 11px; color: var(--ink-4); text-align: right; }
+.col-hdr { font-size: 11px; color: var(--ink-4); }
+.course-rows-container { display: flex; flex-direction: column; gap: 6px; }
+
+/* ── AWARDS ── */
+.award-row-grid { display: grid; grid-template-columns: 22px 2fr 1fr 0.7fr; gap: 6px; align-items: center; }
+
+/* ── ACTIVITIES ── */
+.activity-block { margin-bottom: 0; }
+.activity-block + .activity-block { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+.activity-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.activity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.activity-row-grid { display: grid; grid-template-columns: 2.5fr 1fr 0.8fr; gap: 6px; }
+
+/* ── ADD BTN ── */
+.add-btn {
+  font-size: 12px;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.add-btn:hover { text-decoration: underline; }
+
+/* ── SUBMIT BTN ── */
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font-display);
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background var(--transition), transform var(--transition);
+  letter-spacing: 0.02em;
+}
+.btn-submit:hover { background: #2d2a25; transform: translateY(-1px); }
+.btn-submit:active { transform: none; }
+
+/* ── LOADING ── */
+.loading-state {
+  display: none;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+.spinner {
+  display: inline-block;
+  width: 22px; height: 22px;
+  border: 2px solid var(--border-2);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--ink-3);
+}
+.empty-icon { font-size: 36px; margin-bottom: 12px; }
+.empty-title { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+.empty-sub { font-size: 13px; }
+
+/* ── SCHOOL CARDS ── */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.results-count { font-size: 14px; color: var(--ink-3); }
+.results-count strong { color: var(--ink); }
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border-2);
+  color: var(--ink-3);
+  background: #fff;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+.filter-pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.school-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.school-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.school-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.school-name-block {}
+.school-name {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-display);
+  margin-bottom: 2px;
+}
+.school-name-en { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.school-meta { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.school-score-block { text-align: right; flex-shrink: 0; margin-left: 1rem; }
+.type-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.badge-reach { background: var(--red-light); color: var(--red); }
+.badge-match { background: var(--green-light); color: var(--green); }
+.badge-safety { background: var(--accent-light); color: var(--accent); }
+.match-num { font-size: 24px; font-weight: 500; font-family: var(--font-display); line-height: 1; }
+.match-lbl { font-size: 11px; color: var(--ink-3); }
+.progress-track { height: 3px; background: var(--paper-3); border-radius: 2px; overflow: hidden; margin: 10px 0 14px; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+.school-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.detail-box { background: var(--paper-2); border-radius: 8px; padding: 10px 12px; }
+.detail-lbl { font-size: 11px; color: var(--ink-4); margin-bottom: 4px; letter-spacing: 0.02em; }
+.detail-val { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+.school-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.action-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.action-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-2);
+  color: var(--accent);
+}
+.action-btn-outline:hover { background: var(--accent-light); border-color: var(--accent); }
+.action-btn-ghost {
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+.action-btn-ghost:hover { background: var(--paper-3); }
+
+/* ── PLAN / TIMELINE ── */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.overview-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.ov-lbl { font-size: 11px; color: var(--ink-4); margin-bottom: 6px; letter-spacing: 0.02em; }
+.ov-val { font-size: 19px; font-weight: 500; font-family: var(--font-display); color: var(--ink); }
+.ov-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 0; width: 1px; background: var(--border-2); }
+.tl-item { position: relative; margin-bottom: 1.75rem; }
+.tl-dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+.tl-dot.urgent   { border-color: #c0392b; background: #fde8e8; }
+.tl-dot.upcoming { border-color: var(--accent); background: var(--accent-light); }
+.tl-dot.future   { border-color: var(--ink-4); background: var(--paper-3); }
+.tl-date { font-size: 12px; color: var(--ink-4); margin-bottom: 3px; letter-spacing: 0.02em; }
+.tl-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.tl-desc { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+
+/* ── ADVICE ── */
+.advice-card {
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--accent-light);
+  border-radius: 0 8px 8px 0;
+}
+.advice-card.warn { border-color: var(--gold); background: var(--gold-light); }
+.advice-card.ok   { border-color: var(--green); background: var(--green-light); }
+.advice-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.advice-body { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero { padding: 2.5rem 1.5rem 2rem; }
+  .hero-steps { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr; }
+  .school-details { grid-template-columns: 1fr 1fr; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+  .tab-btn .tab-label { display: none; }
+  .tab-btn .tab-icon { font-size: 18px; }
+  .award-row-grid { grid-template-columns: 22px 2fr 1fr; }
+  .award-col-year { display: none; }
+}
+@media (max-width: 420px) {
+  .form-grid-3 { grid-template-columns: 1fr; }
+  .activity-row-grid { grid-template-columns: 1fr; }
+}
+
+/* ── DIVIDER ── */
+.section-divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+/* scrollbar subtle */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--paper-3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">全球选校<span>助手</span></div>
+  <div class="header-badge">BETA · 中国高中生版</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Global University Advisor</div>
+  <h1>找到最适合你的<em>全球院校</em></h1>
+  <p>填写你的成绩、兴趣与课外经历，获得个性化选校推荐、申请条件一览及定制化申请规划时间轴。</p>
+  <div class="hero-steps">
+    <div class="hero-step"><div class="hero-step-num">1</div><span>填写信息</span></div>
+    <div class="hero-step-arrow">→</div>
+    <div class="hero-step"><div class="hero-step-num">2</div><span>获取推荐</span></div>
+    <div class="hero-step-arrow">→</div>
+    <div class="hero-step"><div class="hero-step-num">3</div><span>申请规划</span></div>
+    <div class="hero-step-arrow">→</div>
+    <div class="hero-step"><div class="hero-step-num">4</div><span>备考建议</span></div>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app-shell">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('input', this)">
+      <span class="tab-icon">📋</span><span class="tab-label">个人信息</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('results', this)">
+      <span class="tab-icon">🎓</span><span class="tab-label">院校推荐</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('plan', this)">
+      <span class="tab-icon">📅</span><span class="tab-label">申请规划</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('advice', this)">
+      <span class="tab-icon">💡</span><span class="tab-label">备考建议</span>
+    </button>
+  </div>
+
+  <!-- ═══════════ TAB: INPUT ═══════════ -->
+  <div id="panel-input" class="tab-panel active">
+
+    <!-- 学术成绩 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📊</div>
+        <div><div class="card-title">学术成绩</div><div class="card-sub">填写在校成绩与标准化考试分数</div></div>
+      </div>
+      <div class="form-grid" style="margin-bottom:1rem;">
+        <div class="form-field"><label>高中平均分 / GPA</label><input type="text" placeholder="如：92/100 或 3.8/4.0" /></div>
+        <div class="form-field"><label>年级排名</label><input type="text" placeholder="如：前 5%，或 10/300" /></div>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-field"><label>SAT 分数</label><input type="number" id="sat" placeholder="400 – 1600" min="400" max="1600" /></div>
+        <div class="form-field"><label>ACT 分数</label><input type="number" placeholder="1 – 36" min="1" max="36" /></div>
+        <div class="form-field"><label>托福 / 雅思</label><input type="text" placeholder="如：TOEFL 110 / IELTS 7.5" /></div>
+      </div>
+    </div>
+
+    <!-- 国际课程 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📚</div>
+        <div><div class="card-title">国际课程成绩</div><div class="card-sub">填写所修国际课程及对应成绩</div></div>
+      </div>
+
+      <div class="course-block">
+        <div class="course-block-title">AP 课程</div>
+        <div class="course-row-grid" style="margin-bottom:4px;">
+          <div></div><div class="col-hdr">课程名称</div><div class="col-hdr">成绩（1–5）</div>
+        </div>
+        <div class="course-rows-container" id="ap-rows"></div>
+        <button class="add-btn" onclick="addCourseRow('ap-rows','成绩（1–5）')">＋ 添加课程</button>
+      </div>
+
+      <div class="course-block">
+        <div class="course-block-title">IB 课程</div>
+        <div class="form-grid-3" style="margin-bottom:10px;">
+          <div class="form-field"><label>总分</label><input type="number" placeholder="满分 45" min="1" max="45" /></div>
+          <div class="form-field"><label>HL 科目 &amp; 成绩</label><input type="text" placeholder="如：Math AA HL 7" /></div>
+          <div class="form-field"><label>Extended Essay 等级</label><input type="text" placeholder="如：A" /></div>
+        </div>
+        <div class="course-row-grid" style="margin-bottom:4px;">
+          <div></div><div class="col-hdr">课程名称</div><div class="col-hdr">成绩（1–7）</div>
+        </div>
+        <div class="course-rows-container" id="ib-rows"></div>
+        <button class="add-btn" onclick="addCourseRow('ib-rows','成绩（1–7）')">＋ 添加课程</button>
+      </div>
+
+      <div class="course-block">
+        <div class="course-block-title">A-Level 课程</div>
+        <div class="course-row-grid" style="margin-bottom:4px;">
+          <div></div><div class="col-hdr">课程名称</div><div class="col-hdr">成绩（如 A*）</div>
+        </div>
+        <div class="course-rows-container" id="alevel-rows"></div>
+        <button class="add-btn" onclick="addCourseRow('alevel-rows','成绩')">＋ 添加课程</button>
+      </div>
+
+      <div class="course-block">
+        <div class="course-block-title">其他国际课程</div>
+        <div class="form-grid">
+          <div class="form-field"><label>课程体系</label><input type="text" placeholder="如：OSSD、VCE、加拿大高中课程…" /></div>
+          <div class="form-field"><label>相关成绩 / 说明</label><input type="text" placeholder="成绩描述" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 竞赛与荣誉 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🏆</div>
+        <div><div class="card-title">竞赛与荣誉</div><div class="card-sub">按重要程度排序，可填写 8–10 项</div></div>
+      </div>
+      <div class="award-row-grid" style="margin-bottom:6px; padding: 0 2px;">
+        <div></div>
+        <div class="col-hdr">竞赛 / 奖项名称</div>
+        <div class="col-hdr">奖项等级</div>
+        <div class="col-hdr award-col-year">年份</div>
+      </div>
+      <div id="award-rows" style="display:flex;flex-direction:column;gap:7px;"></div>
+      <button class="add-btn" style="margin-top:8px;" onclick="addAwardRow()">＋ 添加竞赛 / 荣誉</button>
+    </div>
+
+    <!-- 课外活动 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⭐</div>
+        <div><div class="card-title">课外活动</div><div class="card-sub">每类最多 3 项，按重要程度排序；角色和时长可不填</div></div>
+      </div>
+      <div id="activity-container"></div>
+    </div>
+
+    <!-- 兴趣与偏好 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌍</div>
+        <div><div class="card-title">兴趣与申请偏好</div><div class="card-sub">帮助系统匹配最合适的院校与专业</div></div>
+      </div>
+
+      <div style="margin-bottom:1.25rem;">
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px;">意向专业领域 <span style="font-weight:400;color:var(--ink-3);font-size:12px;">（可多选）</span></div>
+
+        <div class="tag-section-label">理工 &amp; 计算机</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">计算机科学</button>
+          <button class="tag" onclick="toggleTag(this)">数据科学 / AI</button>
+          <button class="tag" onclick="toggleTag(this)">电子工程</button>
+          <button class="tag" onclick="toggleTag(this)">机械工程</button>
+          <button class="tag" onclick="toggleTag(this)">物理 / 数学</button>
+          <button class="tag" onclick="toggleTag(this)">化学 / 化工</button>
+          <button class="tag" onclick="toggleTag(this)">材料科学</button>
+          <button class="tag" onclick="toggleTag(this)">环境科学</button>
+          <button class="tag" onclick="toggleTag(this)">统计学</button>
+        </div>
+
+        <div class="tag-section-label">生命科学 &amp; 医学</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">生物 / 生物化学</button>
+          <button class="tag" onclick="toggleTag(this)">医学预科</button>
+          <button class="tag" onclick="toggleTag(this)">神经科学</button>
+          <button class="tag" onclick="toggleTag(this)">公共卫生</button>
+          <button class="tag" onclick="toggleTag(this)">药学</button>
+        </div>
+
+        <div class="tag-section-label">商科 &amp; 社会科学</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">商科 / 金融</button>
+          <button class="tag" onclick="toggleTag(this)">经济学</button>
+          <button class="tag" onclick="toggleTag(this)">会计 / 审计</button>
+          <button class="tag" onclick="toggleTag(this)">市场营销</button>
+          <button class="tag" onclick="toggleTag(this)">心理学</button>
+          <button class="tag" onclick="toggleTag(this)">社会学</button>
+          <button class="tag" onclick="toggleTag(this)">国际关系</button>
+          <button class="tag" onclick="toggleTag(this)">政治学</button>
+        </div>
+
+        <div class="tag-section-label">人文 &amp; 艺术</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">历史</button>
+          <button class="tag" onclick="toggleTag(this)">哲学</button>
+          <button class="tag" onclick="toggleTag(this)">语言学 / 文学</button>
+          <button class="tag" onclick="toggleTag(this)">传媒 / 新闻</button>
+          <button class="tag" onclick="toggleTag(this)">建筑设计</button>
+          <button class="tag" onclick="toggleTag(this)">视觉艺术 / 设计</button>
+          <button class="tag" onclick="toggleTag(this)">音乐</button>
+          <button class="tag" onclick="toggleTag(this)">电影 / 表演</button>
+        </div>
+
+        <div class="tag-section-label">法律 &amp; 其他</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">法律</button>
+          <button class="tag" onclick="toggleTag(this)">教育学</button>
+          <button class="tag" onclick="toggleTag(this)">城市规划</button>
+          <button class="tag" onclick="toggleTag(this)">体育管理</button>
+          <button class="tag" onclick="toggleTag(this)">暂未决定</button>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div style="font-size:13px;font-weight:500;margin-bottom:8px;">目标地区 <span style="font-weight:400;color:var(--ink-3);font-size:12px;">（可多选）</span></div>
+      <div class="tag-group" style="margin-bottom:1.25rem;">
+        <button class="tag" onclick="toggleTag(this)">美国</button>
+        <button class="tag" onclick="toggleTag(this)">英国</button>
+        <button class="tag" onclick="toggleTag(this)">加拿大</button>
+        <button class="tag" onclick="toggleTag(this)">香港</button>
+        <button class="tag" onclick="toggleTag(this)">新加坡</button>
+        <button class="tag" onclick="toggleTag(this)">澳大利亚</button>
+        <button class="tag" onclick="toggleTag(this)">日本 / 韩国</button>
+        <button class="tag" onclick="toggleTag(this)">欧洲</button>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="form-grid" style="margin-bottom:1rem;margin-top:1rem;">
+        <div class="form-field">
+          <label>入学年份</label>
+          <select>
+            <option>2025 年秋季入学</option>
+            <option>2026 年秋季入学</option>
+            <option>2027 年秋季入学</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>年度预算范围</label>
+          <select>
+            <option>无限制</option>
+            <option>$30,000 以下</option>
+            <option>$30,000 – $50,000</option>
+            <option>$50,000 – $70,000</option>
+            <option>$70,000 以上（含奖学金期望）</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field" style="margin-bottom:1.25rem;">
+        <label>其他补充（可选）</label>
+        <textarea placeholder="如：希望校园环境偏城市、有意申请奖学金、希望保留转专业灵活性…"></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="generateAll()">生成个性化推荐方案 →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ TAB: RESULTS ═══════════ -->
+  <div id="panel-results" class="tab-panel">
+    <div id="results-loading" class="loading-state">
+      <div><div class="spinner"></div></div>
+      <div class="loading-title">正在分析你的背景…</div>
+      <div>匹配全球院校数据库，生成个性化推荐</div>
+    </div>
+    <div id="results-body" style="display:none;">
+      <div class="results-header">
+        <div class="results-count">共推荐 <strong>6</strong> 所院校</div>
+        <div class="filter-bar">
+          <button class="filter-pill active" onclick="filterSchools('all',this)">全部</button>
+          <button class="filter-pill" onclick="filterSchools('reach',this)">冲刺</button>
+          <button class="filter-pill" onclick="filterSchools('match',this)">匹配</button>
+          <button class="filter-pill" onclick="filterSchools('safety',this)">保底</button>
+        </div>
+      </div>
+      <div id="school-list"></div>
+    </div>
+    <div id="results-empty" class="empty-state">
+      <div class="empty-icon">🎓</div>
+      <div class="empty-title">尚未生成推荐</div>
+      <div class="empty-sub">请先在「个人信息」页填写资料，然后点击「生成方案」</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TAB: PLAN ═══════════ -->
+  <div id="panel-plan" class="tab-panel">
+    <div id="plan-body" style="display:none;">
+      <div class="overview-grid">
+        <div class="overview-card"><div class="ov-lbl">当前阶段</div><div class="ov-val">备考中</div><div class="ov-sub">2024.09</div></div>
+        <div class="overview-card"><div class="ov-lbl">ED / EA 截止</div><div class="ov-val">11 月</div><div class="ov-sub">2024.11.01</div></div>
+        <div class="overview-card"><div class="ov-lbl">RD 主轮截止</div><div class="ov-val">1 月</div><div class="ov-sub">2025.01.01</div></div>
+        <div class="overview-card"><div class="ov-lbl">录取公布</div><div class="ov-val">3–4 月</div><div class="ov-sub">2025 春</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📅</div>
+          <div><div class="card-title">申请时间轴</div><div class="card-sub">关键节点与行动建议</div></div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+    <div id="plan-empty" class="empty-state">
+      <div class="empty-icon">📅</div>
+      <div class="empty-title">规划尚未生成</div>
+      <div class="empty-sub">生成推荐后，系统将根据你的选校自动制定时间轴</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TAB: ADVICE ═══════════ -->
+  <div id="panel-advice" class="tab-panel">
+    <div id="advice-body" style="display:none;">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">📝</div><div><div class="card-title">标准化考试建议</div></div></div>
+        <div id="advice-test"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon">✍️</div><div><div class="card-title">文书写作方向</div></div></div>
+        <div id="advice-essay"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🌱</div><div><div class="card-title">课外活动规划</div></div></div>
+        <div id="advice-activity"></div>
+      </div>
+    </div>
+    <div id="advice-empty" class="empty-state">
+      <div class="empty-icon">💡</div>
+      <div class="empty-title">建议尚未生成</div>
+      <div class="empty-sub">生成推荐后，系统将根据你的情况提供定制化备考建议</div>
+    </div>
+  </div>
+
+</div><!-- /app-shell -->
+
+<footer style="text-align:center;padding:2rem;font-size:12px;color:#aaa;border-top:1px solid var(--border);background:var(--paper-2);">
+  全球选校助手 · 仅供参考，申请条件以各院校官网为准
+</footer>
+
+<script>
+/* ─── Activity types ─── */
+const activityTypes = [
+  { key:'art',         label:'艺术特长',    bg:'#EEEDFE', fg:'#3C3489', icon:'🎨' },
+  { key:'volunteer',   label:'志愿者服务',  bg:'#D8F0E6', fg:'#0F6E56', icon:'🤝' },
+  { key:'intern',      label:'实习 / 科研', bg:'#DBE9F7', fg:'#0C447C', icon:'💼' },
+  { key:'club',        label:'校园社团',    bg:'#EAF3DE', fg:'#27500A', icon:'🏫' },
+  { key:'sports',      label:'体育特长',    bg:'#FAEEDA', fg:'#412402', icon:'⚽' },
+  { key:'leadership',  label:'领导力',      bg:'#FAECE7', fg:'#712B13', icon:'🎖️' },
+  { key:'engineering', label:'工程 / 编程', bg:'#E6F1FB', fg:'#185FA5', icon:'⚙️' },
+  { key:'startup',     label:'创业 / 商业', bg:'#FBEAF0', fg:'#72243E', icon:'🚀' },
+  { key:'other',       label:'其他活动',    bg:'#F1EFE8', fg:'#444441', icon:'📌' },
+];
+
+function initActivities() {
+  const c = document.getElementById('activity-container');
+  c.innerHTML = activityTypes.map((t, i) => `
+    <div class="activity-block">
+      <div class="activity-block-header">
+        <span class="activity-pill" style="background:${t.bg};color:${t.fg};">
+          <span style="font-size:13px;">${t.icon}</span>${t.label}
+        </span>
+      </div>
+      <div style="display:grid;grid-template-columns:2.5fr 1fr 0.8fr;gap:4px;margin-bottom:5px;">
+        <div class="col-hdr">活动名称 / 描述</div>
+        <div class="col-hdr">担任角色</div>
+        <div class="col-hdr">参与时长</div>
+      </div>
+      <div id="act-rows-${t.key}" style="display:flex;flex-direction:column;gap:6px;">
+        ${[0,1,2].map(() => actRowHTML()).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function actRowHTML() {
+  return `<div class="activity-row-grid">
+    <input class="input-sm" type="text" placeholder="活动名称或简要描述" />
+    <input class="input-sm" type="text" placeholder="如：主席、队员" />
+    <input class="input-sm" type="text" placeholder="如：2 年" />
+  </div>`;
+}
+
+/* ─── Awards ─── */
+let awardCount = 0;
+function addAwardRow() {
+  awardCount++;
+  const c = document.getElementById('award-rows');
+  const d = document.createElement('div');
+  d.className = 'award-row-grid';
+  d.innerHTML = `
+    <div class="row-num">${awardCount}</div>
+    <input class="input-sm" type="text" placeholder="如：AMC 12 全国前 1%、省级数学联赛一等奖" />
+    <input class="input-sm" type="text" placeholder="如：国家级一等奖" />
+    <input class="input-sm award-col-year" type="text" placeholder="年份" />
+  `;
+  c.appendChild(d);
+}
+function initAwards() { for (let i = 0; i < 8; i++) addAwardRow(); }
+
+/* ─── Courses ─── */
+const courseCounters = {};
+function addCourseRow(id, ph) {
+  courseCounters[id] = (courseCounters[id] || 0) + 1;
+  const c = document.getElementById(id);
+  const d = document.createElement('div');
+  d.className = 'course-row-grid';
+  d.innerHTML = `
+    <div class="row-num">${courseCounters[id]}</div>
+    <input class="input-sm" type="text" placeholder="课程名称" />
+    <input class="input-sm" type="text" placeholder="${ph}" />
+  `;
+  c.appendChild(d);
+}
+function initCourses() {
+  [['ap-rows','成绩（1–5）',4],['ib-rows','成绩（1–7）',2],['alevel-rows','成绩',4]]
+    .forEach(([id, ph, n]) => { for (let i=0;i<n;i++) addCourseRow(id, ph); });
+}
+
+/* ─── Tags ─── */
+function toggleTag(el) { el.classList.toggle('selected'); }
+
+/* ─── Tab switching ─── */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function switchTabByName(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const idx = {input:0,results:1,plan:2,advice:3}[name];
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+/* ─── Schools data ─── */
+const schools = [
+  { name:'卡内基梅隆大学', en:'Carnegie Mellon University', country:'🇺🇸 美国', major:'计算机科学', type:'reach', match:72, deadline:'2025年1月1日', portal:'https://admission.cmu.edu', website:'https://www.cmu.edu', req:'SAT 1500+，GPA 3.9+，强推荐信', note:'CS 全球顶尖，注重项目与科研经历' },
+  { name:'帝国理工学院', en:'Imperial College London', country:'🇬🇧 英国', major:'计算机 / EE', type:'reach', match:68, deadline:'2025年1月15日（UCAS）', portal:'https://www.ucas.com', website:'https://www.imperial.ac.uk', req:'A-level AAA 或 IB 39+', note:'英国理工最强之一，需 UCAS 申请' },
+  { name:'多伦多大学', en:'University of Toronto', country:'🇨🇦 加拿大', major:'计算机科学', type:'match', match:85, deadline:'2025年1月15日', portal:'https://apply.utoronto.ca', website:'https://www.utoronto.ca', req:'GPA 3.7+，TOEFL 100+', note:'QS 全球前 25，CS 实力雄厚' },
+  { name:'香港科技大学', en:'HKUST', country:'🇭🇰 香港', major:'计算机 / 数据科学', type:'match', match:88, deadline:'2025年2月15日', portal:'https://join.hkust.edu.hk', website:'https://www.ust.hk', req:'高考 / 国际课程成绩，面试', note:'QS 前 40，奖学金资源丰富' },
+  { name:'新加坡国立大学', en:'National University of Singapore', country:'🇸🇬 新加坡', major:'计算机 / 商科', type:'match', match:82, deadline:'2025年3月1日', portal:'https://www.nus.edu.sg/oam', website:'https://www.nus.edu.sg', req:'SAT 1400+ 或 A-level AA', note:'QS 全球前 9，双语环境，性价比高' },
+  { name:'墨尔本大学', en:'University of Melbourne', country:'🇦🇺 澳大利亚', major:'多专业', type:'safety', match:93, deadline:'2025年5月31日', portal:'https://study.unimelb.edu.au', website:'https://www.unimelb.edu.au', req:'GPA 3.5+，IELTS 6.5+', note:'QS 全球前 30，申请要求相对宽松' },
+];
+
+let currentFilter = 'all';
+function filterSchools(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchools();
+}
+
+function renderSchools() {
+  const filtered = currentFilter === 'all' ? schools : schools.filter(s => s.type === currentFilter);
+  document.getElementById('school-list').innerHTML = filtered.map(s => `
+    <div class="school-card">
+      <div class="school-card-top">
+        <div class="school-name-block">
+          <div class="school-name">${s.name}</div>
+          <div class="school-name-en">${s.en}</div>
+          <div class="school-meta">${s.country} &nbsp;·&nbsp; ${s.major}</div>
+        </div>
+        <div class="school-score-block">
+          <div><span class="type-badge badge-${s.type}">${s.type==='reach'?'冲刺':s.type==='match'?'匹配':'保底'}</span></div>
+          <div class="match-num">${s.match}%</div>
+          <div class="match-lbl">匹配度</div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${s.match}%"></div></div>
+      <div class="school-details">
+        <div class="detail-box"><div class="detail-lbl">申请截止</div><div class="detail-val">${s.deadline}</div></div>
+        <div class="detail-box"><div class="detail-lbl">录取要求</div><div class="detail-val">${s.req}</div></div>
+        <div class="detail-box"><div class="detail-lbl">特别说明</div><div class="detail-val">${s.note}</div></div>
+      </div>
+      <div class="school-actions">
+        <button class="action-btn action-btn-outline" onclick="window.open('${s.portal}','_blank')">申请通道 ↗</button>
+        <button class="action-btn action-btn-outline" onclick="window.open('${s.website}','_blank')">官方网站 ↗</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── Generate ─── */
+function generateAll() {
+  switchTabByName('results');
+  document.getElementById('results-empty').style.display = 'none';
+  document.getElementById('results-body').style.display = 'none';
+  document.getElementById('results-loading').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('results-loading').style.display = 'none';
+    document.getElementById('results-body').style.display = 'block';
+    renderSchools();
+    buildPlan();
+    buildAdvice();
+  }, 2200);
+}
+
+function buildPlan() {
+  document.getElementById('plan-empty').style.display = 'none';
+  document.getElementById('plan-body').style.display = 'block';
+  const events = [
+    { date:'2024 年 9 月', title:'确定选校名单，启动文书', desc:'确认冲刺/匹配/保底比例（建议 3/5/3），开始头脑风暴 Common App 主文书主题。', type:'urgent' },
+    { date:'2024 年 10 月', title:'完成最后一次标准化考试', desc:'建议本月内完成最后一次 SAT/ACT/托福，确保成绩在截止日期前送达各校。', type:'urgent' },
+    { date:'2024 年 11 月 1 日', title:'ED / EA 申请截止', desc:'完成第一志愿 Early Decision 提交，确认 Common App 材料完整，成绩单已发送。', type:'upcoming' },
+    { date:'2024 年 12 月 15 日', title:'ED 录取结果公布', desc:'关注录取通知；若被 Defer 或 Waitlist，准备跟进信（Letter of Continued Interest）。', type:'upcoming' },
+    { date:'2025 年 1 月 1 日', title:'RD 主轮截止（美国）', desc:'大多数美国学校 Regular Decision 截止，确认所有补充文书（Supplemental Essays）已提交。', type:'future' },
+    { date:'2025 年 1 月 15 日', title:'UCAS / 加拿大截止', desc:'英国 UCAS 国际学生截止；多伦多大学等加拿大主要学校截止。', type:'future' },
+    { date:'2025 年 2–3 月', title:'香港 / 新加坡 / 澳洲截止', desc:'HKUST、NUS、墨尔本大学等截止，部分学校需参加线上面试。', type:'future' },
+    { date:'2025 年 3–4 月', title:'录取结果陆续公布', desc:'比较各校录取 offer 与奖学金金额，咨询顾问做最终决策，准备 I-20/CAS 材料。', type:'future' },
+    { date:'2025 年 5 月 1 日', title:'最终确认入学', desc:'美国 National Decision Day，向拟入读学校缴纳 enrollment deposit，向其他学校发送拒绝通知。', type:'future' },
+  ];
+  document.getElementById('timeline').innerHTML = events.map(e => `
+    <div class="tl-item">
+      <div class="tl-dot ${e.type}"></div>
+      <div class="tl-date">${e.date}</div>
+      <div class="tl-title">${e.title}</div>
+      <div class="tl-desc">${e.desc}</div>
+    </div>
+  `).join('');
+}
+
+function buildAdvice() {
+  document.getElementById('advice-empty').style.display = 'none';
+  document.getElementById('advice-body').style.display = 'block';
+
+  document.getElementById('advice-test').innerHTML = `
+    <div class="advice-card">
+      <div class="advice-title">SAT 提分策略</div>
+      <div class="advice-body">建议冲刺 1520+ 以覆盖 CMU、帝国理工等顶尖理工项目。数学部分争取满分 800；阅读侧重科技与社科文章，与目标专业方向契合。建议每周完成 1–2 套完整模拟题并针对性复习错题。</div>
+    </div>
+    <div class="advice-card warn">
+      <div class="advice-title">托福 / 雅思选择</div>
+      <div class="advice-body">申请美国、香港、新加坡学校以托福为主（目标 105+）；申请英国、澳大利亚可选雅思（目标 7.5+）。部分学校两者均接受，以更高分数为准。务必在 2024 年 10 月前完成最后一次考试，留出成绩送达时间。</div>
+    </div>
+    <div class="advice-card ok">
+      <div class="advice-title">AP / A-Level 课程规划</div>
+      <div class="advice-body">CS 方向强烈建议 AP Computer Science A（目标5分）+ AP Calculus BC（目标5分）；理工方向可加 AP Physics C。A-Level 申请英国需至少 3 门 A/A*，攻读顶尖理工院校 Further Mathematics 几乎是必须。</div>
+    </div>
+  `;
+
+  document.getElementById('advice-essay').innerHTML = `
+    <div class="advice-card">
+      <div class="advice-title">Common App 主文书方向</div>
+      <div class="advice-body">聚焦一个具体项目或解决问题的经历（避免"从小喜欢电脑"的通用叙述），展示计算思维与真实影响力。深挖"why this matters to me"的内层动机，让招生官感受到你独特的视角与成长。</div>
+    </div>
+    <div class="advice-card warn">
+      <div class="advice-title">Why School 补充文书</div>
+      <div class="advice-body">每所学校必须高度定制，引用具体教授姓名、实验室、课程项目。例如 CMU 可提及 Robotics Institute 的具体方向；NUS 可写跨学科 Computing + Business 双轨项目；UCAS 文书（PS）要体现对专业本身的学术热情。</div>
+    </div>
+  `;
+
+  document.getElementById('advice-activity').innerHTML = `
+    <div class="advice-card ok">
+      <div class="advice-title">深化现有活动，制造成果</div>
+      <div class="advice-body">与其堆砌活动数量，建议将 1–2 项核心活动做出可量化的成果：发布 GitHub 开源项目并累积 star、在 Kaggle 进入前 10%、组建校内社团并辅导低年级同学。成果导向的叙述在申请中权重极高。</div>
+    </div>
+    <div class="advice-card">
+      <div class="advice-title">暑期学术项目</div>
+      <div class="advice-body">强烈推荐申请 MIT PRIMES、Research Science Institute（RSI）、Stanford OHS 等竞争性学术项目。若未能进入，可主动联系目标学校教授进行远程科研合作，这类经历在 CS 申请中对文书叙事的支撑价值极高。</div>
+    </div>
+    <div class="advice-card warn">
+      <div class="advice-title">活动叙述技巧</div>
+      <div class="advice-body">Common App 活动列表每项仅 150 字，要使用数字量化影响（"辅导 30 名同学""组织 200 人活动"）。活动顺序按重要性排列，最能体现核心特质的活动排在前 3 位。</div>
+    </div>
+  `;
+}
+
+/* ─── Init ─── */
+initActivities();
+initAwards();
+initCourses();
+</script>
+</body>
+</html>
