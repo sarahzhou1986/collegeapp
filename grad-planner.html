@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>升学罗盘 — 全球研究生申请规划助手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #162032;
+  --navy-light: #1e2d42;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-border: rgba(201,168,76,0.3);
+  --white: #f7f4ee;
+  --white-dim: rgba(247,244,238,0.6);
+  --white-faint: rgba(247,244,238,0.08);
+  --text-primary: #f7f4ee;
+  --text-secondary: rgba(247,244,238,0.65);
+  --text-muted: rgba(247,244,238,0.35);
+  --border: rgba(247,244,238,0.1);
+  --border-gold: rgba(201,168,76,0.25);
+  --surface: rgba(255,255,255,0.04);
+  --surface-hover: rgba(255,255,255,0.07);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --reach: #c0392b;
+  --reach-bg: rgba(192,57,43,0.12);
+  --target-bg: rgba(201,168,76,0.12);
+  --safe: #27ae60;
+  --safe-bg: rgba(39,174,96,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Background texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 100%, rgba(13,27,42,0.8) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ── Header ── */
+.site-header {
+  padding: 48px 0 56px;
+  text-align: center;
+  animation: fadeDown 0.6s ease both;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.logo-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+
+.logo-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+.site-header h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.site-header p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:none} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+/* ── Step nav ── */
+.step-nav {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 32px;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+
+.step-btn {
+  flex: 1;
+  padding: 14px 6px;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.step-btn:last-child { border-right: none; }
+
+.step-btn .num {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.step-btn.active { background: var(--gold-dim); color: var(--gold-light); }
+.step-btn.active .num { color: var(--gold); }
+.step-btn.done { color: var(--text-secondary); }
+.step-btn.done .num { color: var(--safe); }
+.step-btn.done .num::after { content: ' ✓'; font-size: 12px; }
+
+/* ── Cards / Sections ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  animation: fadeUp 0.4s ease both;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── Form elements ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opt-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(247,244,238,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-group select option { background: var(--navy-mid); color: var(--text-primary); }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-border);
+  background: rgba(201,168,76,0.06);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-muted); }
+
+.form-group textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+.hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Tag input ── */
+.tag-input-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 46px;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+
+.tag-input-area:focus-within { border-color: var(--gold-border); background: rgba(201,168,76,0.06); }
+
+.tag {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag-remove { cursor: pointer; color: var(--gold); font-size: 15px; line-height: 1; opacity: 0.7; }
+.tag-remove:hover { opacity: 1; }
+
+.tag-text-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  min-width: 140px;
+  flex: 1;
+  padding: 2px 4px;
+}
+
+.tag-text-input::placeholder { color: var(--text-muted); }
+
+/* ── API key input ── */
+.api-key-bar {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.api-key-bar label { font-size: 12px; color: var(--gold-light); white-space: nowrap; font-weight: 500; }
+
+.api-key-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.api-key-bar input::placeholder { color: var(--text-muted); }
+
+/* ── Buttons ── */
+.btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 12px 32px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover { background: var(--gold-light); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 11px 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { border-color: var(--border-gold); color: var(--text-primary); background: var(--white-faint); }
+
+.step-label { font-size: 12px; color: var(--text-muted); }
+
+/* ── Loading ── */
+.loading-state { text-align: center; padding: 48px 24px; }
+
+.spinner-wrap { margin: 0 auto 20px; width: 44px; height: 44px; position: relative; }
+
+.spinner-ring {
+  width: 44px; height: 44px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-title { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.loading-sub { font-size: 13px; color: var(--text-secondary); }
+
+.search-log {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 20px;
+  text-align: left;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.log-item {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.log-item:last-child { border-bottom: none; }
+.log-icon { color: var(--gold); font-weight: 500; flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+
+/* ── Results ── */
+.profile-bar {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--gold-light);
+  line-height: 1.7;
+}
+
+.stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+.stat-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.stat-chip strong { color: var(--white); font-weight: 500; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 10px 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+
+.tab:hover { color: var(--text-secondary); }
+.tab.active { color: var(--gold-light); border-bottom-color: var(--gold); font-weight: 500; }
+
+.result-section { display: none; }
+.result-section.active { display: block; }
+
+/* ── School cards ── */
+.tier-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+
+.tier-block h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tier-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.td-reach { background: var(--reach); }
+.td-target { background: var(--gold); }
+.td-safe { background: var(--safe); }
+
+.school-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.school-card:last-child { margin-bottom: 0; }
+.school-card:hover { border-color: var(--border-gold); background: var(--white-faint); }
+
+.school-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.school-name { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+.school-sub { font-size: 12px; color: var(--text-muted); }
+
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-reach { background: var(--reach-bg); color: #e74c3c; border: 1px solid rgba(192,57,43,0.25); }
+.badge-target { background: var(--target-bg); color: var(--gold-light); border: 1px solid var(--gold-border); }
+.badge-safe { background: var(--safe-bg); color: #2ecc71; border: 1px solid rgba(39,174,96,0.25); }
+
+.school-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+
+.school-detail { font-size: 12px; }
+.detail-lbl { color: var(--text-muted); margin-bottom: 3px; }
+.detail-val { font-weight: 500; color: var(--white); font-size: 13px; }
+
+.school-req { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+
+.school-tip {
+  font-size: 12px;
+  color: var(--gold-light);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.school-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.school-link {
+  font-size: 12px;
+  color: var(--gold);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.school-link:hover { opacity: 1; }
+
+.src-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.src-live { background: var(--safe-bg); color: #2ecc71; border: 1px solid rgba(39,174,96,0.2); }
+.src-ai { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--border); }
+
+.tl-item { position: relative; margin-bottom: 24px; }
+
+.tl-dot {
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+}
+
+.dot-blue { background: #3498db; }
+.dot-green { background: var(--safe); }
+.dot-amber { background: var(--gold); }
+.dot-red { background: var(--reach); }
+
+.tl-period { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.tl-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.tl-task { font-size: 13px; color: var(--text-secondary); line-height: 1.7; padding-left: 10px; position: relative; }
+.tl-task::before { content: '·'; position: absolute; left: 0; color: var(--text-muted); }
+
+/* ── Advice ── */
+.advice-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+}
+
+.advice-block h4 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advice-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.advice-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.advice-item:last-child { border-bottom: none; padding-bottom: 0; }
+.advice-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin-top: 8px; flex-shrink: 0; }
+.advice-text { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+/* ── Result footer ── */
+.result-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Error ── */
+.error-box {
+  background: rgba(192,57,43,0.1);
+  border: 1px solid rgba(192,57,43,0.3);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  color: #e74c3c;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ── Section headings ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.section-num {
+  font-size: 11px;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 40px 0 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .school-grid { grid-template-columns: 1fr 1fr; }
+  .step-btn { font-size: 10px; padding: 10px 3px; }
+  .card { padding: 20px 18px; }
+  .tier-block, .advice-block { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">升学罗盘</span>
+    </div>
+    <h1>全球研究生申请规划助手</h1>
+    <p>输入你的背景信息，获取个性化选校方案、申请时间轴与备考规划</p>
+    <div class="live-badge"><div class="live-dot"></div>接入实时网络搜索 · 数据来自学校官网</div>
+  </header>
+
+  <!-- API Key -->
+  <div class="api-key-bar">
+    <label>Anthropic API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-... （不会被存储，仅用于本次会话）"/>
+  </div>
+
+  <!-- Step Nav -->
+  <div class="step-nav">
+    <button class="step-btn active" onclick="goStep(0)" id="sb0"><span class="num">01</span>基本信息</button>
+    <button class="step-btn" onclick="goStep(1)" id="sb1"><span class="num">02</span>语言成绩</button>
+    <button class="step-btn" onclick="goStep(2)" id="sb2"><span class="num">03</span>背景经历</button>
+    <button class="step-btn" onclick="goStep(3)" id="sb3"><span class="num">04</span>申请偏好</button>
+    <button class="step-btn" onclick="goStep(4)" id="sb4"><span class="num">05</span>分析结果</button>
+  </div>
+
+  <!-- ── Step 1: Basic Info ── -->
+  <div class="section active" id="step0">
+    <div class="card">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>基本信息</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>本科院校名称</label>
+          <input type="text" id="university" placeholder="例：北京大学、复旦大学"/>
+        </div>
+        <div class="form-group">
+          <label>院校层次</label>
+          <select id="uniLevel">
+            <option value="">请选择</option>
+            <option value="985">985院校</option>
+            <option value="211">211院校（非985）</option>
+            <option value="双一流">双一流院校</option>
+            <option value="普通本科">普通本科</option>
+            <option value="海外本科">海外本科</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>本科专业</label>
+          <input type="text" id="major" placeholder="例：计算机科学、金融学、机械工程"/>
+        </div>
+        <div class="form-group">
+          <label>预计毕业年份</label>
+          <select id="gradYear">
+            <option value="">请选择</option>
+            <option value="2025">2025年</option>
+            <option value="2026">2026年</option>
+            <option value="2027">2027年</option>
+            <option value="2028">2028年</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>总体 GPA（百分制）</label>
+          <input type="number" id="gpa" placeholder="例：88.5" min="0" max="100" step="0.1"/>
+          <span class="hint">如为4分制请换算（×25）</span>
+        </div>
+        <div class="form-group">
+          <label>专业排名 <span class="opt-label">可选</span></label>
+          <input type="text" id="ranking" placeholder="例：前10%、5/60"/>
+        </div>
+        <div class="form-group">
+          <label>专业 GPA <span class="opt-label">可选</span></label>
+          <input type="number" id="majorGpa" placeholder="例：91.2" min="0" max="100" step="0.1"/>
+          <span class="hint">专业核心课程平均分，部分学校单独参考</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <span class="step-label">第 1 步，共 4 步</span>
+        <button class="btn-primary" onclick="goStep(1)">下一步 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Step 2: Language ── -->
+  <div class="section" id="step1">
+    <div class="card">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>语言成绩</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>语言考试类型</label>
+          <select id="langType" onchange="updateLangFields()">
+            <option value="">请选择</option>
+            <option value="IELTS">雅思 IELTS</option>
+            <option value="TOEFL">托福 TOEFL</option>
+            <option value="PTE">PTE Academic</option>
+            <option value="DUOLINGO">多邻国 Duolingo</option>
+            <option value="无">暂无成绩</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="langScoreLabel">总分</label>
+          <input type="number" id="langScore" placeholder="总分" step="0.5"/>
+        </div>
+        <div class="form-group" id="langSubGroup" style="display:none">
+          <label id="langSubLabel">最低单项分</label>
+          <input type="number" id="langSub" placeholder="例：6.5" step="0.5"/>
+        </div>
+        <div class="form-group">
+          <label>GRE / GMAT <span class="opt-label">可选</span></label>
+          <select id="gmatType">
+            <option value="">无</option>
+            <option value="GRE">GRE</option>
+            <option value="GMAT">GMAT</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>GRE / GMAT 分数</label>
+          <input type="number" id="gmatScore" placeholder="例：GRE 320、GMAT 700"/>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(0)">← 上一步</button>
+        <button class="btn-primary" onclick="goStep(2)">下一步 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Step 3: Background ── -->
+  <div class="section" id="step2">
+    <div class="card">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>背景经历</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>实习经历</label>
+          <div class="tag-input-area" id="internshipArea" onclick="document.getElementById('internshipInput').focus()">
+            <input class="tag-text-input" id="internshipInput" placeholder="输入后按回车添加，例：腾讯产品实习3个月" onkeydown="handleTag(event,'internship')"/>
+          </div>
+          <span class="hint">每条经历按回车确认，可添加多条</span>
+        </div>
+        <div class="form-group full">
+          <label>科研经历</label>
+          <div class="tag-input-area" id="researchArea" onclick="document.getElementById('researchInput').focus()">
+            <input class="tag-text-input" id="researchInput" placeholder="例：机器学习方向RA一年、发表EI论文一篇" onkeydown="handleTag(event,'research')"/>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>竞赛 / 奖项</label>
+          <div class="tag-input-area" id="awardArea" onclick="document.getElementById('awardInput').focus()">
+            <input class="tag-text-input" id="awardInput" placeholder="例：ACM-ICPC亚洲区铜奖、数学建模国家二等奖" onkeydown="handleTag(event,'award')"/>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>在校活动 <span class="opt-label">可选</span></label>
+          <div class="tag-input-area" id="activityArea" onclick="document.getElementById('activityInput').focus()">
+            <input class="tag-text-input" id="activityInput" placeholder="例：学生会主席、社团负责人、志愿服务200小时" onkeydown="handleTag(event,'activity')"/>
+          </div>
+          <span class="hint">学生组织、社团、志愿服务、校园领导力经历等</span>
+        </div>
+        <div class="form-group full">
+          <label>其他亮点 <span class="opt-label">可选</span></label>
+          <textarea id="extras" placeholder="例：开源项目GitHub 500+ Stars、创业经历、出版物等"></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(1)">← 上一步</button>
+        <button class="btn-primary" onclick="goStep(3)">下一步 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Step 4: Preferences ── -->
+  <div class="section" id="step3">
+    <div class="card">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>申请偏好</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>意向申请方向</label>
+          <input type="text" id="targetMajor" placeholder="例：Computer Science、Data Science、Finance"/>
+          <span class="hint">支持跨专业申请方向</span>
+        </div>
+        <div class="form-group">
+          <label>偏好国家 / 地区</label>
+          <div class="tag-input-area" id="countryArea" onclick="document.getElementById('countryInput').focus()">
+            <input class="tag-text-input" id="countryInput" placeholder="例：英国、美国、香港、新加坡" onkeydown="handleTag(event,'country')"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>预算范围（学费 / 年，人民币）</label>
+          <select id="budget">
+            <option value="">不限</option>
+            <option value="20w以下">20万以下</option>
+            <option value="20-30w">20–30万</option>
+            <option value="30-50w">30–50万</option>
+            <option value="50w+">50万以上</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>项目时长偏好</label>
+          <select id="duration">
+            <option value="">不限</option>
+            <option value="1年">1年制（英式）</option>
+            <option value="1.5年">1.5–2年制（美式）</option>
+            <option value="均可">均可</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>申请目标层次</label>
+          <select id="ambition">
+            <option value="冲刺为主">冲刺为主（QS前50）</option>
+            <option value="均衡">均衡（保底 + 目标 + 冲刺）</option>
+            <option value="保底为主">稳健（保录取率）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>奖学金需求</label>
+          <select id="scholarship">
+            <option value="不需要">无特别需求</option>
+            <option value="希望有">希望获得奖学金</option>
+            <option value="必须有">必须有奖学金</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>其他说明 <span class="opt-label">可选</span></label>
+          <textarea id="notes" placeholder="例：希望读博深造、对特定城市有偏好、移民意向等"></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(2)">← 上一步</button>
+        <button class="btn-primary" onclick="startAnalysis()">开始 AI 分析 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Step 5: Results ── -->
+  <div class="section" id="step4">
+    <!-- Loading -->
+    <div id="loadingDiv" class="loading-state">
+      <div class="spinner-wrap"><div class="spinner-ring"></div></div>
+      <p class="loading-title" id="loadingTitle">正在分析背景...</p>
+      <p class="loading-sub" id="loadingText">搜索学校官网，获取最新招生数据</p>
+      <div class="search-log" id="searchLog" style="display:none"></div>
+    </div>
+
+    <!-- Results -->
+    <div id="resultsDiv" style="display:none">
+      <div class="profile-bar" id="profileSummary"></div>
+      <div class="stats-row" id="statsRow"></div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(0)">选校方案</div>
+        <div class="tab" onclick="switchTab(1)">申请时间轴</div>
+        <div class="tab" onclick="switchTab(2)">备考建议</div>
+      </div>
+      <div class="result-section active" id="tab0"></div>
+      <div class="result-section" id="tab1"></div>
+      <div class="result-section" id="tab2"></div>
+      <div class="result-footer">
+        <button class="btn-secondary" onclick="resetAll()">← 重新填写</button>
+        <button class="btn-primary" onclick="copyResults()">复制结果摘要</button>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="errorDiv" style="display:none"></div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>升学罗盘 · 数据来源于实时网络搜索及 AI 知识库 · 请以学校官网为准</p>
+</footer>
+
+<script>
+const tags = { internship:[], research:[], award:[], activity:[], country:[] };
+let lastResult = null;
+
+function goStep(n) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.step-btn').forEach((b,i) => {
+    b.classList.toggle('active', i===n);
+    if(i < n) b.classList.add('done'); else if(i > n) b.classList.remove('done');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateLangFields() {
+  const t = document.getElementById('langType').value;
+  const sub = document.getElementById('langSubGroup');
+  const lbl = document.getElementById('langScoreLabel');
+  const slbl = document.getElementById('langSubLabel');
+  if(t==='IELTS'){lbl.textContent='总分（满分 9）';slbl.textContent='最低单项分';sub.style.display='flex';}
+  else if(t==='TOEFL'){lbl.textContent='总分（满分 120）';slbl.textContent='口语分';sub.style.display='flex';}
+  else if(t==='PTE'){lbl.textContent='总分（满分 90）';sub.style.display='none';}
+  else if(t==='DUOLINGO'){lbl.textContent='总分（满分 160）';sub.style.display='none';}
+  else{lbl.textContent='总分';sub.style.display='none';}
+}
+
+function handleTag(e, key) {
+  if(e.key !== 'Enter') return;
+  e.preventDefault();
+  const input = document.getElementById(key+'Input');
+  const val = input.value.trim();
+  if(!val) return;
+  tags[key].push(val);
+  const area = document.getElementById(key+'Area');
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  const idx = tags[key].length - 1;
+  tag.innerHTML = `${val}<span class="tag-remove" onclick="removeTag('${key}',${idx},this)">×</span>`;
+  area.insertBefore(tag, input);
+  input.value = '';
+}
+
+function removeTag(key, idx, el) { tags[key].splice(idx,1); el.parentElement.remove(); }
+
+function getData() {
+  return {
+    university: document.getElementById('university').value,
+    uniLevel: document.getElementById('uniLevel').value,
+    major: document.getElementById('major').value,
+    gradYear: document.getElementById('gradYear').value,
+    gpa: document.getElementById('gpa').value,
+    majorGpa: document.getElementById('majorGpa').value,
+    ranking: document.getElementById('ranking').value,
+    langType: document.getElementById('langType').value,
+    langScore: document.getElementById('langScore').value,
+    langSub: document.getElementById('langSub').value,
+    gmatType: document.getElementById('gmatType').value,
+    gmatScore: document.getElementById('gmatScore').value,
+    internships: [...tags.internship],
+    research: [...tags.research],
+    awards: [...tags.award],
+    activities: [...tags.activity],
+    extras: document.getElementById('extras').value,
+    targetMajor: document.getElementById('targetMajor').value,
+    countries: [...tags.country],
+    budget: document.getElementById('budget').value,
+    duration: document.getElementById('duration').value,
+    ambition: document.getElementById('ambition').value,
+    scholarship: document.getElementById('scholarship').value,
+    notes: document.getElementById('notes').value,
+  };
+}
+
+function addLog(icon, text) {
+  const log = document.getElementById('searchLog');
+  log.style.display = 'block';
+  const item = document.createElement('div');
+  item.className = 'log-item';
+  item.innerHTML = `<span class="log-icon">${icon}</span><span>${text}</span>`;
+  log.appendChild(item);
+  log.scrollTop = log.scrollHeight;
+}
+
+function switchTab(n) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===n));
+  document.querySelectorAll('.result-section').forEach((s,i) => s.classList.toggle('active', i===n));
+}
+
+function buildPrompt(d) {
+  const country = d.countries.length ? d.countries.join('、') : '不限';
+  const fmt = arr => arr.length ? arr.map(x=>`- ${x}`).join('\n') : '无';
+  return `你是一位顶尖的全球研究生申请顾问，专门为中国大学生规划海外研究生申请。请先使用web_search工具搜索各院校最新招生信息，再生成完整分析报告。
+
+## 学生背景
+- 本科：${d.university||'未填写'} (${d.uniLevel||'未知'}) · ${d.major||'未填写'}
+- GPA（总体）：${d.gpa||'未知'}（百分制）${d.majorGpa?'，专业GPA：'+d.majorGpa:''}${d.ranking?'，排名：'+d.ranking:''}
+- 毕业：${d.gradYear||'未知'}年
+- 语言：${d.langType||'无'} ${d.langScore||''}${d.langSub?'（单项最低'+d.langSub+'）':''}
+${d.gmatType&&d.gmatType!==''?`- ${d.gmatType}：${d.gmatScore||'无'}`:''}
+- 实习：\n${fmt(d.internships)}
+- 科研：\n${fmt(d.research)}
+- 竞赛：\n${fmt(d.awards)}
+- 在校活动：\n${fmt(d.activities)}
+${d.extras?'- 其他：'+d.extras:''}
+
+## 申请偏好
+- 目标方向：${d.targetMajor||'同本科专业'}
+- 偏好地区：${country}
+- 预算：${d.budget||'不限'}/年，时长：${d.duration||'不限'}
+- 策略：${d.ambition}，奖学金：${d.scholarship}
+${d.notes?'- 补充：'+d.notes:''}
+
+## 搜索任务
+请为推荐的6-8所学校各搜索：
+1. "[学校名] [项目名] admission requirements 2025 2026"
+2. "[学校名] [项目名] application deadline 2026"
+3. "[学校名] [项目名] tuition fees 2025 2026"
+
+## 输出要求
+只输出一个合法JSON对象（无Markdown标记，无其他文字）：
+{
+  "profileSummary": "2-3句背景综合评价",
+  "schools": [
+    {
+      "name": "英文全名",
+      "nameZh": "中文名",
+      "program": "项目名称（英文）",
+      "country": "国家",
+      "tier": "冲刺/目标/保底",
+      "deadline": "截止日期",
+      "requirements": "核心要求",
+      "tuition": "学费（注明币种）",
+      "duration": "学制",
+      "applyUrl": "申请入口URL或null",
+      "officialUrl": "项目官网URL或null",
+      "dataSource": "官网/搜索结果/AI知识",
+      "tips": "申请关键提示（1条）"
+    }
+  ],
+  "timeline": [
+    { "period": "时间段", "color": "blue/green/amber/red", "title": "阶段任务", "tasks": ["任务1","任务2"] }
+  ],
+  "advice": {
+    "gpa": ["建议1","建议2"],
+    "language": ["建议1","建议2","建议3"],
+    "experience": ["建议1","建议2"],
+    "application": ["建议1","建议2"]
+  }
+}`;
+}
+
+async function startAnalysis() {
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if(!apiKey) {
+    alert('请先在顶部填写您的 Anthropic API Key');
+    return;
+  }
+
+  goStep(4);
+  document.getElementById('loadingDiv').style.display = 'block';
+  document.getElementById('resultsDiv').style.display = 'none';
+  document.getElementById('errorDiv').style.display = 'none';
+  document.getElementById('searchLog').innerHTML = '';
+  document.getElementById('searchLog').style.display = 'none';
+
+  const d = getData();
+  const titles = ['正在分析您的背景...','搜索学校官网数据...','核对申请截止日期...','整理录取要求...','生成个性化规划...'];
+  let mi = 0;
+  const itv = setInterval(() => {
+    mi = (mi+1) % titles.length;
+    document.getElementById('loadingTitle').textContent = titles[mi];
+  }, 2200);
+
+  addLog('▶', `开始分析 · 目标：${d.targetMajor||d.major} · 地区：${d.countries.join('/')||'不限'}`);
+  addLog('⟳', '调用网络搜索，查询各院校最新招生信息...');
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-beta': 'web-search-2025-03-05',
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: buildPrompt(d) }]
+      })
+    });
+
+    clearInterval(itv);
+    const data = await resp.json();
+    if(!resp.ok) throw new Error(data.error?.message || `HTTP ${resp.status}`);
+
+    let searchCount = 0;
+    for(const block of (data.content||[])) {
+      if(block.type==='tool_use' && block.name==='web_search') {
+        searchCount++;
+        addLog('🔍', `搜索：${block.input?.query||''}`);
+      }
+    }
+    if(searchCount > 0) addLog('✓', `完成 ${searchCount} 次网络搜索，整合数据中...`);
+
+    const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text||'').join('');
+    let cleaned = text.replace(/```json\s*/gi,'').replace(/```\s*/g,'').trim();
+    const s = cleaned.indexOf('{'), e = cleaned.lastIndexOf('}');
+    if(s > -1 && e > -1) cleaned = cleaned.slice(s, e+1);
+
+    const result = JSON.parse(cleaned);
+    lastResult = result;
+    addLog('✓', '分析完成，正在渲染结果...');
+    setTimeout(() => renderResults(result, searchCount), 500);
+  } catch(err) {
+    clearInterval(itv);
+    document.getElementById('loadingDiv').style.display = 'none';
+    document.getElementById('errorDiv').style.display = 'block';
+    document.getElementById('errorDiv').innerHTML = `
+      <div class="error-box">
+        <strong>分析失败：</strong>${err.message}<br/>
+        <small style="opacity:0.7;margin-top:4px;display:block">请检查 API Key 是否正确，以及网络连接是否正常。</small>
+      </div>
+      <button class="btn-secondary" onclick="startAnalysis()">重新尝试</button>
+    `;
+  }
+}
+
+function renderResults(r, searchCount) {
+  document.getElementById('loadingDiv').style.display = 'none';
+  document.getElementById('resultsDiv').style.display = 'block';
+  document.getElementById('profileSummary').textContent = r.profileSummary || '';
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-chip">搜索次数 <strong>${searchCount}</strong></div>
+    <div class="stat-chip">推荐院校 <strong>${(r.schools||[]).length} 所</strong></div>
+    <div class="stat-chip">数据来源 <strong>实时网络 + AI知识库</strong></div>
+  `;
+
+  // Schools
+  const byTier = { '冲刺':[], '目标':[], '保底':[] };
+  (r.schools||[]).forEach(s => { if(byTier[s.tier]) byTier[s.tier].push(s); });
+
+  let html0 = '';
+  [['冲刺','reach','td-reach'],['目标','target','td-target'],['保底','safe','td-safe']].forEach(([tier,cls,dotCls]) => {
+    if(!byTier[tier].length) return;
+    html0 += `<div class="tier-block"><h3><span class="tier-dot ${dotCls}"></span>${tier}院校</h3>`;
+    byTier[tier].forEach(s => {
+      const applyLink = s.applyUrl ? `<a href="${s.applyUrl}" class="school-link" target="_blank">申请入口 →</a>` : '';
+      const officialLink = s.officialUrl ? `<a href="${s.officialUrl}" class="school-link" target="_blank">项目官网 →</a>` : '';
+      const isLive = s.dataSource==='官网'||s.dataSource==='搜索结果';
+      const srcBadge = isLive
+        ? `<span class="src-badge src-live">实时搜索</span>`
+        : `<span class="src-badge src-ai">AI知识库</span>`;
+      html0 += `
+        <div class="school-card">
+          <div class="school-top">
+            <div>
+              <div class="school-name">${s.nameZh} <span style="font-weight:300;font-size:13px;color:var(--text-muted)">${s.name}</span></div>
+              <div class="school-sub">${s.program} · ${s.country}</div>
+            </div>
+            <span class="badge badge-${cls}">${tier}</span>
+          </div>
+          <div class="school-grid">
+            <div class="school-detail"><div class="detail-lbl">申请截止</div><div class="detail-val">${s.deadline||'待查'}</div></div>
+            <div class="school-detail"><div class="detail-lbl">学费 / 年</div><div class="detail-val">${s.tuition||'待查'}</div></div>
+            <div class="school-detail"><div class="detail-lbl">学制</div><div class="detail-val">${s.duration||'–'}</div></div>
+          </div>
+          <div class="school-req">${s.requirements||''}</div>
+          ${s.tips ? `<div class="school-tip">${s.tips}</div>` : ''}
+          <div class="school-links">${srcBadge} ${applyLink} ${officialLink}</div>
+        </div>`;
+    });
+    html0 += '</div>';
+  });
+  document.getElementById('tab0').innerHTML = html0;
+
+  // Timeline
+  let html1 = '<div class="tier-block"><div class="timeline">';
+  (r.timeline||[]).forEach(t => {
+    const tasks = (t.tasks||[]).map(task => `<div class="tl-task">${task}</div>`).join('');
+    html1 += `
+      <div class="tl-item">
+        <div class="tl-dot dot-${t.color||'blue'}"></div>
+        <div class="tl-period">${t.period}</div>
+        <div class="tl-title">${t.title}</div>
+        ${tasks}
+      </div>`;
+  });
+  html1 += '</div></div>';
+  document.getElementById('tab1').innerHTML = html1;
+
+  // Advice
+  const adv = r.advice || {};
+  const secs = [
+    { key:'gpa', label:'GPA 管理建议', icon:'G' },
+    { key:'language', label:'语言备考建议', icon:'L' },
+    { key:'experience', label:'实习 / 科研规划', icon:'E' },
+    { key:'application', label:'文书与申请策略', icon:'A' },
+  ];
+  let html2 = '';
+  secs.forEach(sec => {
+    if(!adv[sec.key]?.length) return;
+    html2 += `<div class="advice-block"><h4><span class="advice-icon">${sec.icon}</span>${sec.label}</h4>`;
+    adv[sec.key].forEach(a => {
+      html2 += `<div class="advice-item"><div class="advice-text">${a}</div></div>`;
+    });
+    html2 += '</div>';
+  });
+  document.getElementById('tab2').innerHTML = html2;
+}
+
+function resetAll() {
+  Object.keys(tags).forEach(k => tags[k]=[]);
+  document.querySelectorAll('.tag-input-area').forEach(area => {
+    const inp = area.querySelector('.tag-text-input');
+    area.querySelectorAll('.tag').forEach(t => t.remove());
+    if(inp) inp.value = '';
+  });
+  document.querySelectorAll('input:not(.tag-text-input), select, textarea').forEach(el => el.value='');
+  lastResult = null;
+  goStep(0);
+}
+
+function copyResults() {
+  if(!lastResult) return;
+  const r = lastResult;
+  let text = `升学罗盘 · 申请规划摘要\n${'='.repeat(40)}\n\n`;
+  text += `背景评价：${r.profileSummary}\n\n`;
+  text += `推荐院校\n${'-'.repeat(30)}\n`;
+  (r.schools||[]).forEach(s => {
+    text += `【${s.tier}】${s.nameZh} — ${s.program}\n`;
+    text += `  截止：${s.deadline||'待查'} | 学费：${s.tuition||'待查'} | 学制：${s.duration||'–'}\n`;
+    text += `  要求：${s.requirements||''}\n`;
+    if(s.applyUrl) text += `  申请：${s.applyUrl}\n`;
+    text += '\n';
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.result-footer .btn-primary');
+    btn.textContent = '已复制 ✓';
+    setTimeout(() => btn.textContent = '复制结果摘要', 2000);
+  });
+}
+</script>
+</body>
+</html>
